@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>City Book Store</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+<div class="top-table">
+    <div class="logo">
+        <img id="star" src="./books/image.png" alt="">
+    </div>
+    <div class="title">CITY BOOK STORE</div>
+</div>
+<div class="nav-row">
+    <a href="./index.html">Home</a>
+    <a href="./login.html">Login</a>
+    <a href="./registration.html">Registration</a>
+    <a href="./catalogue.html">Catalogue</a>
+    <a href="./cart.html">Cart</a>
+</div>
+
+<h2 class="page-title">Your Cart</h2>
+
+<p class="instruction">Choose a department to view the books added to your cart:</p>
+
+<div class="buttons">
+    <button onclick="loadCart('CSE')">CSE</button>
+    <button onclick="loadCart('ECE')">ECE</button>
+    <button onclick="loadCart('EEE')">EEE</button>
+    <button onclick="loadCart('CIVIL')">CIVIL</button>
+    <button onclick="loadCart('ALL')">Show All</button>
+
+
+    <button onclick="clearCart()" style="background:red; color:white;">Clear Cart</button>
+</div>
+
+<table id="cartTable" class="cart-table"></table>
+
+<h3 id="summary" style="text-align:center; margin-top:20px;"></h3>
+
+<script>
+function loadCart(branch) {
+
+    let cart = JSON.parse(localStorage.getItem("cartData")) || [];
+
+    if (branch !== "ALL") {
+        cart = cart.filter(item => item.branch === branch);
+    }
+
+    if (cart.length === 0) {
+        document.getElementById("cartTable").innerHTML = `
+            <tr><th>No books added to cart for ${branch}</th></tr>
+        `;
+        document.getElementById("summary").innerHTML = "";
+        return;
+    }
+
+    let html = `
+        <tr>
+            <th>Book Name</th>
+            <th>Branch</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Amount</th>
+        </tr>
+    `;
+    let totalAmount = 0;
+    let totalItems = 0;
+    cart.forEach(item => {
+        totalAmount += item.amount;
+        totalItems += item.qty;
+        html += `
+            <tr>
+                <td>${item.name}</td>
+                <td>${item.branch}</td>
+                <td>$${item.price}</td>
+                <td>${item.qty}</td>
+                <td>$${item.amount.toFixed(2)}</td>
+            </tr>
+        `;
+    });
+    document.getElementById("cartTable").innerHTML = html;
+    document.getElementById("summary").innerHTML =
+        `Total Items: <b>${totalItems}</b> &nbsp; | &nbsp; Total Amount: <b>$${totalAmount.toFixed(2)}</b>`;
+}
+function clearCart() {
+    localStorage.removeItem("cartData");
+
+    document.getElementById("cartTable").innerHTML = `
+        <tr><th>Cart is now empty</th></tr>
+    `;
+    document.getElementById("summary").innerHTML = "";
+
+    alert("Cart cleared successfully!");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>City Book Store</title>
+    <link rel="stylesheet" href="registration.css">
+</head>
+<body>
+<div class="top-table">
+    <div class="logo">
+        <img id="star" src="./books/image.png" alt="">
+    </div>
+    <div class="title">CITY BOOK STORE</div>
+</div>
+<div class="nav-row">
+    <a href="./index.html">Home</a>
+    <a href="./login.html">Login</a>
+    <a href="./registration.html">Registration</a>
+    <a href="./catalogue.html">Catalogue</a>
+    <a href="./cart.html">Cart</a>
+</div>
+<h2 class="page-title">Registration Form</h2>
+<div class="reg-container">
+    <form onsubmit="return validateForm()">
+        <label>Name:</label>
+        <input type="text" id="name" placeholder="your name">
+
+        <label>Email:</label>
+        <input type="email" id="email" placeholder="your email">
+
+        <label>Password:</label>
+        <input type="password" id="password" placeholder="your password">
+
+        <label>Phone Number:</label>
+        <input type="text" id="phone" placeholder="your phone number">
+
+        <label>Gender:</label>
+        <div class="gender-row">
+            Male <input type="radio" name="g" value="Male">
+            Female <input type="radio" name="g" value="Female">
+            Other <input type="radio" name="g" value="Other">
+        </div>
+        <label>Date of Birth:</label>
+        <div class="dob-row">
+            <select id="day">
+                <option value="">Day</option>
+                <script>
+                    for (let i = 1; i <= 31; i++) {
+                        document.write(`<option>${i}</option>`);
+                    }
+                </script>
+            </select>
+            <select id="month">
+                <option value="">Month</option>
+                <option>January</option>
+                <option>February</option>
+                <option>March</option>
+                <option>April</option>
+                <option>May</option>
+                <option>June</option>
+                <option>July</option>
+                <option>August</option>
+                <option>September</option>
+                <option>October</option>
+                <option>November</option>
+                <option>December</option>
+            </select>
+            <select id="year">
+                <option value="">Year</option>
+                <script>
+                    for (let y = 1980; y <= 2024; y++) {
+                        document.write(`<option>${y}</option>`);
+                    }
+                </script>
+            </select>
+        </div>
+        <label>Languages Known:</label>
+        <div class="lang-row">
+            <input type="checkbox" value="English"> English
+            <input type="checkbox" value="Telugu"> Telugu
+            <input type="checkbox" value="Hindi"> Hindi
+            <input type="checkbox" value="Tamil"> Tamil
+        </div>
+        <label>Address:</label>
+        <textarea id="address" placeholder="Write about yourself..."></textarea>
+        <button type="submit" class="submit-btn">Submit</button>
+    </form>
+</div>
+<script>
+function validateForm() {
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let pass = document.getElementById("password").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+
+    // NAME VALIDATION
+    let namePattern = /^[A-Za-z ]+$/;
+
+    if (name.length < 6) {
+        alert("Name must be at least 6 characters long.");
+        return false;
+    }
+    if (!namePattern.test(name)) {
+        alert("Name should contain alphabets only.");
+        return false;
+    }
+
+    // EMAIL VALIDATION
+    let emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+    if (!emailPattern.test(email)) {
+        alert("Invalid Email! Format must be name@domain.com");
+        return false;
+    }
+
+    // PASSWORD VALIDATION
+    if (pass.length < 6) {
+        alert("Password must be at least 6 characters long.");
+        return false;
+    }
+
+    // PHONE VALIDATION
+    let phonePattern = /^[0-9]{10}$/;
+
+    if (!phonePattern.test(phone)) {
+        alert("Phone Number must be EXACTLY 10 digits (only numbers allowed).");
+        return false;
+    }
+
+    alert("Registration Successful!");
+    return true;
+}
+</script>
+
+</body>
+</html>

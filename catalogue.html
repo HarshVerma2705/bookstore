@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>City Book Store</title>
+    <link rel="stylesheet" href="catalogue.css">
+</head>
+<body>
+<div class="top-table">
+    <div class="logo">
+        <img id="star" src="./books/image.png" alt="">
+    </div>
+    <div class="title">CITY BOOK STORE</div>
+</div>
+<div class="nav-row">
+    <a href="./index.html">Home</a>
+    <a href="./login.html">Login</a>
+    <a href="./registration.html">Registration</a>
+    <a href="./catalogue.html">Catalogue</a>
+    <a href="./cart.html">Cart</a>
+</div>
+<h2 class="page-title">Book Catalogue</h2>
+<table class="catalogue">
+    <tr>
+        <td class="branch">CSE</td>
+        <td class="cover"><img src="./books/cse1.jpg"></td>
+        <td class="details">
+            <h3 class="title-text">Introduction to Algorithms</h3>
+            <p class="author-text">Author: Cormen</p>
+            <p class="publisher-text">Publisher: MIT Press</p>
+        </td>
+        <td class="price">$79.99</td>
+        <td class="button-col">
+            <button class="add-btn"
+                onclick="addToCart('Introduction to Algorithms','CSE',79.99)">
+                Add to Cart
+            </button>
+        </td>
+    </tr>
+    <tr>
+        <td class="branch">CSE</td>
+        <td class="cover"><img src="./books/cse2.jpg"></td>
+        <td class="details">
+            <h3 class="title-text">Operating System Concepts</h3>
+            <p class="author-text">Author: Silberschatz</p>
+            <p class="publisher-text">Publisher: Wiley</p>
+        </td>
+        <td class="price">$69.99</td>
+        <td class="button-col">
+            <button class="add-btn"
+                onclick="addToCart('Operating System Concepts','CSE',69.99)">
+                Add to Cart
+            </button>
+        </td>
+    </tr>
+    <tr>
+        <td class="branch">ECE</td>
+        <td class="cover"><img src="./books/sedra.jpg"></td>
+        <td class="details">
+            <h3>Microelectronic Circuits</h3>
+            <p>Author: Sedra & Smith</p>
+            <p>Publisher: Oxford University Press</p>
+        </td>
+        <td class="price">$54.99</td>
+        <td class="button-col">
+            <button class="add-btn"
+                onclick="addToCart('Microelectronic Circuits','ECE',54.99)">
+                Add to Cart
+            </button>
+        </td>
+    </tr>
+    <tr>
+        <td class="branch">ECE</td>
+        <td class="cover"><img src="./books/wilisky.jpg"></td>
+        <td class="details">
+            <h3>Signals and Systems</h3>
+            <p>Author: Oppenheim</p>
+            <p>Publisher: Pearson</p>
+        </td>
+        <td class="price">$59.99</td>
+        <td class="button-col">
+            <button class="add-btn"
+                onclick="addToCart('Signals and Systems','ECE',59.99)">
+                Add to Cart
+            </button>
+        </td>
+    </tr>
+    <tr>
+        <td class="branch">EEE</td>
+        <td class="cover"><img src="./books/ps.jpg"></td>
+        <td class="details">
+            <h3>Electrical Machinery</h3>
+            <p>Author: P.S. Bimbhra</p>
+            <p>Publisher: Khanna Publishers</p>
+        </td>
+        <td class="price">$39.99</td>
+        <td class="button-col">
+            <button class="add-btn"
+                onclick="addToCart('Electrical Machinery','EEE',39.99)">
+                Add to Cart
+            </button>
+        </td>
+    </tr>
+    <tr>
+        <td class="branch">EEE</td>
+        <td class="cover"><img src="./books/dpkothari.jpg"></td>
+        <td class="details">
+            <h3>Power System Engineering</h3>
+            <p>Author: Nagrath & Kothari</p>
+            <p>Publisher: McGraw-Hill</p>
+        </td>
+        <td class="price">$42.99</td>
+        <td class="button-col">
+            <button class="add-btn"
+                onclick="addToCart('Power System Engineering','EEE',42.99)">
+                Add to Cart
+            </button>
+        </td>
+    </tr>
+    <tr>
+        <td class="branch">CIVIL</td>
+        <td class="cover"><img src="./books/ssbhavikatti.jpg"></td>
+        <td class="details">
+            <h3>Basic Civil Engineering</h3>
+            <p>Author: S.S. Bhavikatti</p>
+            <p>Publisher: New Age Publishers</p>
+        </td>
+        <td class="price">$35.99</td>
+        <td class="button-col">
+            <button class="add-btn"
+                onclick="addToCart('Basic Civil Engineering','CIVIL',35.99)">
+                Add to Cart
+            </button>
+        </td>
+    </tr>
+    <tr>
+        <td class="branch">CIVIL</td>
+        <td class="cover"><img src="./books/rkbansal.jpg"></td>
+        <td class="details">
+            <h3>Strength of Materials</h3>
+            <p>Author: R.K. Bansal</p>
+            <p>Publisher: Laxmi Publications</p>
+        </td>
+        <td class="price">$32.99</td>
+        <td class="button-col">
+            <button class="add-btn"
+                onclick="addToCart('Strength of Materials','CIVIL',32.99)">
+                Add to Cart
+            </button>
+        </td>
+    </tr>
+</table>
+<script>
+function addToCart(bookName, branch, price) {
+    alert("Book Added to Cart!");
+    let cart = JSON.parse(localStorage.getItem("cartData")) || [];
+    let found = false;
+    for (let i = 0; i < cart.length; i++) {
+        if (cart[i].name === bookName) {
+            cart[i].qty += 1;
+            cart[i].amount = cart[i].qty * cart[i].price;
+            found = true;
+            break;
+        }
+    }
+    if (!found) {
+        cart.push({
+            name: bookName,
+            branch: branch,
+            price: price,
+            qty: 1,
+            amount: price
+        });
+    }
+    localStorage.setItem("cartData", JSON.stringify(cart));
+}
+</script>
+</body>
+</html>

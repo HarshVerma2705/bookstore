@@ -1,0 +1,129 @@
+body {
+    font-family: Arial;
+    margin: 0;
+    padding: 20px;
+    background: #f9f9f9;
+}
+.top-table {
+    display: grid;
+    grid-template-columns: 150px auto;
+    background: #f7c8a6;
+    padding: 10px;
+    border-bottom: 2px solid #d9d9d9;
+    font-weight: bold;
+}
+#star{
+    height: 60px;
+}
+.logo {
+    text-align: center;
+    padding: 20px 0;
+    border-right: 1px solid #d9d9d9;
+}
+.title {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 22px;
+}
+.nav-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    text-align: center;
+    background: white;
+    border-bottom: 2px solid #ccc;
+}
+.nav-row a {
+    padding: 12px 0;
+    text-decoration: none;
+    color: #333;
+    border-right: 1px solid #e2e2e2;
+}
+.nav-row a:last-child {
+    border-right: none;
+}
+.nav-row a:hover {
+    background: #004aad;
+    color: white;
+}
+.page-title {
+    font-size: 26px;
+    margin-top: 40px;
+    text-align: center;
+}
+.instruction {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+.buttons {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.buttons button {
+    margin: 5px;
+    padding: 10px 20px;
+    background: #004aad;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.buttons button:hover {
+    background: #00337a;
+}
+.page-title {
+    font-size: 26px;
+    margin-top: 40px;
+    text-align: center;
+}
+.catalogue {
+    width: 95%;
+    border-collapse: collapse;
+    margin: 30px auto;
+    background: white;
+    border: 1px solid #ccc;
+}
+.catalogue td {
+    border: 1px solid #ccc;
+    padding: 15px;
+    vertical-align: middle;
+}
+.catalogue .branch {
+    width: 60px;
+    text-align: center;
+    font-weight: bold;
+}
+.catalogue .cover img {
+    width: 120px;
+    height: 150px;
+    object-fit: cover;
+    border: 1px solid #bbb;
+}
+.catalogue .details h3 {
+    margin: 0;
+    font-size: 20px;
+}
+.catalogue .details p {
+    margin: 5px 0;
+    font-size: 15px;
+}
+.catalogue .price {
+    font-size: 18px;
+    font-weight: bold;
+    width: 100px;
+    text-align: center;
+}
+.button-col {
+    text-align: center;
+}
+.add-btn {
+    padding: 8px 15px;
+    background: #004aad;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+.add-btn:hover {
+    background: #00337a;
+}
